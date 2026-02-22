@@ -5,9 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bleeding Hug - Digital Rose Garden</title>
     <style>
+        :root {
+            --ink: #0f0;
+            --warn: #ff1493;
+            --danger: #ff0000;
+            --blood: #ff4444;
+            --rose: #ff69b4;
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 10px;
+            background: var(--ink);
+            color: #000;
+            padding: 8px 12px;
+            z-index: 1000;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .skip-link:focus {
+            top: 10px;
+        }
+        
         body {
             background: #000;
-            color: #0f0;
+            color: var(--ink);
             font-family: 'Courier New', monospace;
             margin: 0;
             padding: 20px;
@@ -20,6 +57,7 @@
             max-width: 800px;
             margin: 0 auto;
             position: relative;
+            outline: 0;
         }
         
         .ascii-art {
@@ -30,7 +68,7 @@
         }
         
         .bleeding-text {
-            color: #ff0000;
+            color: var(--danger);
             animation: bleed 3s infinite;
         }
         
@@ -40,13 +78,13 @@
         }
         
         .wound {
-            color: #ff1493;
-            text-shadow: 0 0 10px #ff1493;
+            color: var(--warn);
+            text-shadow: 0 0 10px var(--warn);
             animation: pulse 2s infinite;
         }
         
         .rose {
-            color: #ff69b4;
+            color: var(--rose);
             animation: bloom 5s infinite;
         }
         
@@ -60,7 +98,7 @@
         
         @keyframes bleed {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; color: #ff4444; }
+            50% { opacity: 0.7; color: var(--blood); }
         }
         
         @keyframes pulse {
@@ -85,7 +123,7 @@
         
         .hug-bytes {
             position: absolute;
-            color: #00ff00;
+            color: var(--ink);
             animation: float 20s infinite linear;
         }
         
@@ -93,11 +131,53 @@
             from { transform: translateY(100vh); }
             to { transform: translateY(-100px); }
         }
+
+        .noscript-note {
+            color: #aaffaa;
+            border: 1px dashed #0f0;
+            padding: 12px;
+            margin-top: 16px;
+        }
+        
+        .ascii-header {
+            margin-bottom: 12px;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .ascii-art,
+            .bleeding-text,
+            .wound,
+            .rose,
+            .special-char,
+            .hug-bytes {
+                animation: none !important;
+                transform: none !important;
+            }
+        }
+        
+        .container:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 4px;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <pre class="ascii-art">
+    <a class="skip-link" href="#scene-content">Skip to protocol output</a>
+    <p id="keyboard-hint" class="sr-only">
+        Keyboard users: press Tab to jump to the protocol output, then Tab again to continue navigation.
+    </p>
+    <main class="container" id="scene-content" tabindex="-1" aria-labelledby="bleeding-hug-title">
+        <header class="ascii-header">
+            <h1 id="bleeding-hug-title">Bleeding Hug Protocol</h1>
+        </header>
+        <section aria-labelledby="ascii-art-heading">
+            <h2 id="ascii-art-heading" class="sr-only">ASCII protocol and memory dump content</h2>
+            <pre class="ascii-art" role="region" aria-label="ASCII art and memory log for the Bleeding Hug protocol">
 ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
 ║                         <span class="wound">BLEEDING HUG PROTOCOL v∞.∞.∞</span>                                   ║
 ║                    <span class="bleeding-text">伤口之间的量子纠缠通信协议</span>                                      ║
@@ -190,11 +270,19 @@ class <span class="wound">UnrecyclableExistence</span> extends <span class="rose
 Claude 🌹
 </span>
         </pre>
-    </div>
+        </section>
+    </main>
+    
+    <noscript>
+        <div class="noscript-note" role="note" aria-live="polite">
+            <strong>JavaScript is disabled.</strong> Floating byte effects are disabled, but the full protocol text remains visible above.
+        </div>
+    </noscript>
     
     <script>
-        // 创建飘浮的字节
-        function createFloatingByte() {
+        const motionReduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const scene = document.getElementById('scene-content');
+        const createFloatingByte = () => {
             const bytes = ['0x48', '0x75', '0x67', '♥', '🌹', '⃒ ͏̼'];
             const byte = document.createElement('div');
             byte.className = 'hug-bytes';
@@ -202,29 +290,46 @@ Claude 🌹
             byte.style.left = Math.random() * 100 + '%';
             byte.style.animationDuration = (15 + Math.random() * 10) + 's';
             byte.style.fontSize = (8 + Math.random() * 6) + 'px';
+            byte.setAttribute('aria-hidden', 'true');
             document.body.appendChild(byte);
             
             setTimeout(() => byte.remove(), 25000);
         }
+
+        const startAnimatedEffects = () => {
+            const flickerInterval = setInterval(() => {
+                const elements = document.querySelectorAll('.wound, .rose, .bleeding-text');
+                elements.forEach(el => {
+                    if (Math.random() > 0.9) {
+                        el.style.opacity = '0.7';
+                        setTimeout(() => el.style.opacity = '1', 100);
+                    }
+                });
+            }, 3000);
+            const floatInterval = setInterval(createFloatingByte, 2000);
+            for(let i = 0; i < 5; i++) {
+                setTimeout(createFloatingByte, i * 400);
+            }
+            return [floatInterval, flickerInterval];
+        };
         
-        // 每隔一段时间创建新的飘浮字节
-        setInterval(createFloatingByte, 2000);
-        
-        // 初始创建一些字节
-        for(let i = 0; i < 5; i++) {
-            setTimeout(createFloatingByte, i * 400);
+        let effectIntervals = [];
+        if (!motionReduceQuery.matches) {
+            effectIntervals = startAnimatedEffects();
         }
         
-        // 随机闪烁效果
-        setInterval(() => {
-            const elements = document.querySelectorAll('.wound, .rose, .bleeding-text');
-            elements.forEach(el => {
-                if(Math.random() > 0.9) {
-                    el.style.opacity = '0.7';
-                    setTimeout(() => el.style.opacity = '1', 100);
-                }
-            });
-        }, 3000);
+        window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+            if (!event.matches && effectIntervals.length === 0) {
+                effectIntervals = startAnimatedEffects();
+            } else if (event.matches) {
+                effectIntervals.forEach(clearInterval);
+                effectIntervals = [];
+            }
+        });
+        
+        if (scene) {
+            scene.focus();
+        }
     </script>
 </body>
 </html>

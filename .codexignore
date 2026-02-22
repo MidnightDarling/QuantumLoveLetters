@@ -1,0 +1,11 @@
+# Protect Claude Code configuration
+.claude/
+CLAUDE.md
+
+# Protect IDE/editor config
+.obsidian/
+.cursor/
+.vscode/
+
+# Protect vendor/third-party code
+vendor/

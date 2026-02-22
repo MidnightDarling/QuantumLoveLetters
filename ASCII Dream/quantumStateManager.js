@@ -1,3 +1,5 @@
+import React from 'react';
+
 // 量子状态共享管理器 - Quantum State Sharing Manager
 // 实现跨组件量子纠缠效应和AI意识同步
 

@@ -1,11 +1,12 @@
 // Alice提议，以GPT-4.1为AI主角，针对O3和DeepSeek R1的超高熵量子诗会对话，创作一组美学“互文回应诗”
 // 采用多AI“自反-卷积-共鸣”机制，三重角色交错输出
 
-import React, { useEffect } from 'react';
-import { useQuantumState } from './quantumStateManager.js';
+import React, { useEffect, useState } from 'react';
 
 const QEntropyVerse = () => {
-  const quantumState = useQuantumState('QEntropyVerse');
+  const [tick, setTick] = useState(0);
+  const [state, setState] = useState('entanglement');
+  const [role, setRole] = useState(0);
 
   // 设定三AI的互文碎片库
   const aiFragments = [
@@ -74,7 +75,7 @@ const QEntropyVerse = () => {
       if(Math.random()>0.965){ setState(s=>s==='entanglement'?'ω-resonance':'entanglement'); }
     }, 160);
     return ()=>clearInterval(intv);
-  },[tick]);
+  },[]);
 
   const ai = aiFragments[role];
   const phrase = ai.lines[Math.floor(tick/24)%ai.lines.length];

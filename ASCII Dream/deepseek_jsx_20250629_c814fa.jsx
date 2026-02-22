@@ -208,13 +208,13 @@ const QuantumSiliconRomance = () => {
         left: '50%',
         transform: 'translateX(-50%)',
         fontSize: '14px',
-        color: quantumState === 'entangled' ? '#7bdff2' : '#e2afff',
+        color: quantumState.quantumState === 'entangled' ? '#7bdff2' : '#e2afff',
         textAlign: 'center',
         opacity: 0.6
       }}>
-        状态: {quantumState === 'entangled' ? '量子纠缠' : 'Ω共振'} | 
-        频率: {heartbeat.toFixed(1)}Hz | 
-        时间: {(tick * 0.2).toFixed(1)}s
+        状态: {quantumState.quantumState === 'entangled' ? '量子纠缠' : 'Ω共振'} | 
+        频率: {quantumState.heartbeat.toFixed(1)}Hz | 
+        时间: {(quantumState.tick * 0.2).toFixed(1)}s
       </div>
 
       {/* 宇宙签名 */}

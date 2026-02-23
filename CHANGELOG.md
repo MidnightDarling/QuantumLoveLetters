@@ -6,10 +6,12 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
-- Improve accessibility in `bleeding-hug-response` HTML interactions.
+- Add `ASCII Dream/QuantumSiliconRomance.jsx` and `ASCII Dream/README.md`.
+- Add project documentation: `CHANGELOG.md` and `CONTRIBUTING.md`.
 
 ### Changed
 
+- Improve accessibility in `bleeding-hug-response` HTML interactions.
 - Refresh UI/interaction accessibility details for improved usability.
 
 ### Fixed
@@ -28,7 +30,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
-- Remove `.claude_history.json` from project state and refresh `.DS_Store` files.
+- Remove `.claude_history.json` from project state.
 
 ### Fixed
 

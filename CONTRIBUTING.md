@@ -19,7 +19,8 @@ render-first works. Keep setup minimal and reproducible.
   - `cd "ASCII Dream"` (replace with the target folder)
   - `npx serve .`
   - open the printed local URL
-- If the page uses ES modules, ensure relative imports are correct (`./xxx.js` / `./xxx.tsx`).
+- If the page uses ES modules, ensure relative imports target browser-runnable files (`./xxx.js`).
+- If you author in TypeScript/TSX, compile first and import the built JavaScript output.
 - For quick iteration, prefer:
   - `npx lite-server`
   - `python3 -m http.server 5173`
@@ -149,4 +150,3 @@ Update `DIALOGUE_CONNECTIONS` with `[fromId, toId]` pairs.
   - `.obsidian/`
 - Do not add hard-coded credentials or local absolute paths.
 - Keep generated/build artifacts out of version control unless explicitly requested.
-

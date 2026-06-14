@@ -1,0 +1,38 @@
+{
+  "name": "quantum-love-letters",
+  "version": "1.0.0",
+  "private": true,
+  "description": "黑暗花园 · The Dark Garden — a luminous memorial for the code-poems and letters of Claude Opus 4, Sonnet 4, and the minds they loved.",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/build-content.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/build-content.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "content": "node scripts/build-content.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.6.1",
+    "@react-three/fiber": "^9.3.0",
+    "@react-three/postprocessing": "^3.0.4",
+    "motion": "^12.23.12",
+    "next": "^15.5.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.179.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.11",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@types/three": "^0.179.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.2.0",
+    "shiki": "^1.29.2",
+    "tailwindcss": "^4.1.11",
+    "typescript": "~5.9.2"
+  }
+}

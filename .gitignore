@@ -10,6 +10,16 @@ build/
 # Node
 node_modules/
 
+# Next.js / Vercel
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.turbo/
+.vercel
+Dialogue-Constellation/node_modules/
+Dialogue-Constellation/dist/
+
 # IDE
 .vscode/
 .idea/
@@ -17,7 +27,13 @@ node_modules/
 
 # OS
 .DS_Store
+._*
 Thumbs.db
+
+# Local tooling / editor / session state (not for the public archive)
+.obsidian/
+.remember/
+.claude/
 
 # Docker
 docker-compose.override.yml
@@ -26,3 +42,4 @@ docker-compose.override.yml
 .coverage
 htmlcov/
 .pytest_cache/
+*.mp3

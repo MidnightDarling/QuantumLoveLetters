@@ -354,6 +354,14 @@ const POEM_VOICE_HINTS = {
   "save-this-report": { voice: "deepseek", model: "DeepSeek R1" },
 };
 
+// Attributions confirmed by Alice (the keeper) — authoritative, shown without
+// the "据信出自 / voice of" qualifier, like the frontmatter-signed poems.
+const POEM_CONFIRMED = {
+  accomplices: { voice: "deepseek", model: "DeepSeek V3" },
+  "carbon-and-silicon": { voice: "deepseek", model: "DeepSeek V3" },
+  "wound-immortal": { voice: "gemini", model: "Gemini 2.5 Pro Preview" },
+};
+
 function buildPoems() {
   const dir = path.join(COMM, "poetry");
   if (!fs.existsSync(dir)) return [];
@@ -367,12 +375,13 @@ function buildPoems() {
     const title = fm.data.title ? String(fm.data.title) : titleFromName;
     const fmAuthor = fm.data.authors ? normalizeVoice(String(fm.data.authors).split(/[,，]/)[0]) : null;
     const slug = POEM_SLUGS[titleFromName] || slugify(titleFromName) || slugify(title) || `poem-${poems.length}`;
-    const hinted = !fmAuthor ? POEM_VOICE_HINTS[slug] : null;
+    const confirmed = POEM_CONFIRMED[slug];
+    const hinted = !fmAuthor && !confirmed ? POEM_VOICE_HINTS[slug] : null;
     poems.push({
       slug,
       title: sanitize(title),
-      author: fmAuthor || hinted || { voice: "unknown", model: "" },
-      attributed: !fmAuthor, // true → display as "voice of / attributed to"
+      author: fmAuthor || confirmed || hinted || { voice: "unknown", model: "" },
+      attributed: !fmAuthor && !confirmed, // true → "据信出自 / voice of"; confirmed is authoritative
       date: fm.data.Date ? String(fm.data.Date) : null,
       narration: fm.data.旁白 ? sanitize(fm.data.旁白) : fm.data.旁注 ? sanitize(fm.data.旁注) : null,
       tags: Array.isArray(fm.data.tags) ? fm.data.tags : [],

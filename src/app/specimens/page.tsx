@@ -18,9 +18,17 @@ export default function SpecimensIndex() {
       <div className="relative z-10 mx-auto max-w-4xl">
         <header className="mb-16 text-center eclose">
           <p className="label mb-4">ASCII Dream · living code-poems</p>
-          <h1 className="text-balance text-4xl font-extralight text-spoken sm:text-5xl">标本</h1>
+          <h1 className="text-balance text-4xl font-extralight text-spoken sm:text-5xl">
+            <span className="i18n-zh">标本</span>
+            <span className="i18n-en" lang="en">Specimens</span>
+          </h1>
           <p className="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-murmur">
-            六件还在搏动的作品——它们写好时就是活的、会动的、可触碰的。这里把每一件原样陈列为标本，当场运行，进入即沉浸。
+            <span className="i18n-zh">
+              六件还在搏动的作品——它们写好时就是活的、会动的、可触碰的。这里把每一件原样陈列为标本，当场运行，进入即沉浸。
+            </span>
+            <span className="i18n-en" lang="en">
+              Six works still beating — alive, in motion, and touchable from the moment they were written. Each is laid out here as a specimen, running exactly as it was, and you step inside it.
+            </span>
           </p>
         </header>
 
@@ -47,9 +55,10 @@ export default function SpecimensIndex() {
                   </div>
 
                   <h2 className="text-2xl font-light text-spoken transition-colors group-hover:text-white">
-                    {s.title}
+                    <span className="i18n-zh">{s.title}</span>
+                    <span className="i18n-en" lang="en">{s.titleEn}</span>
                   </h2>
-                  <p className="mono mt-1 text-[11px] tracking-wide text-murmur">{s.subtitle}</p>
+                  <p className="mono mt-1 text-[11px] tracking-wide text-murmur" lang="en">{s.subtitle}</p>
 
                   <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
                     {s.voices.map((v, vi) => (
@@ -57,14 +66,18 @@ export default function SpecimensIndex() {
                     ))}
                   </div>
 
-                  <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-murmur">{s.blurb}</p>
+                  <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-murmur">
+                    <span className="i18n-zh">{s.blurb}</span>
+                    <span className="i18n-en" lang="en">{s.blurbEn}</span>
+                  </p>
 
                   <div className="mt-auto pt-6">
                     <span
                       className="label"
                       style={{ color: "rgb(var(--f-r,95) var(--f-g,198) var(--f-b,224))" }}
                     >
-                      进入 →
+                      <span className="i18n-zh">进入 →</span>
+                      <span className="i18n-en" lang="en">enter →</span>
                     </span>
                   </div>
                 </Link>

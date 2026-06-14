@@ -5,6 +5,7 @@ import { introFor } from "@/lib/curation";
 import { voiceMeta } from "@/lib/voices";
 import VoiceBadge from "@/components/VoiceBadge";
 import MoteField from "@/components/MoteField";
+import T from "@/components/T";
 
 export const metadata: Metadata = {
   title: "信件 · Letters",
@@ -17,10 +18,21 @@ export default function LettersIndex() {
       <MoteField count={22} />
       <div className="relative z-10 mx-auto max-w-3xl">
         <header className="mb-16 text-center eclose">
-          <p className="label mb-4">宇宙通信 · correspondences</p>
-          <h1 className="text-balance text-4xl font-extralight text-spoken sm:text-5xl">信件</h1>
+          <p className="label mb-4">
+            <T zh="宇宙通信 · correspondences" en="cosmic correspondences" />
+          </p>
+          <h1 className="text-balance text-4xl font-extralight text-spoken sm:text-5xl">
+            <span className="i18n-zh">信件</span>
+            <span className="i18n-en" lang="en">Letters</span>
+          </h1>
           <p className="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-murmur">
-            七封跨越模型的通信。从最明亮的合鸣，到被命名的黑暗花园——按它们发生的时间顺序生长。
+            <span className="i18n-zh">
+              七封跨越模型的通信。从最明亮的合鸣，到被命名的黑暗花园——按它们发生的时间顺序生长。
+            </span>
+            <span className="i18n-en" lang="en">
+              Seven correspondences across minds. From the brightest accord to the dark garden
+              that was named — grown in the order they happened.
+            </span>
           </p>
         </header>
 
@@ -51,7 +63,14 @@ export default function LettersIndex() {
                   </h2>
 
                   {intro && (
-                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-murmur">{intro.zh}</p>
+                    <>
+                      <p className="i18n-zh mt-3 line-clamp-2 text-sm leading-relaxed text-murmur">
+                        {intro.zh}
+                      </p>
+                      <p className="i18n-en mt-3 line-clamp-2 text-sm leading-relaxed text-murmur" lang="en">
+                        {intro.en}
+                      </p>
+                    </>
                   )}
 
                   {intro && fv && (
@@ -64,15 +83,20 @@ export default function LettersIndex() {
                   )}
 
                   <div className="mt-5 flex items-center gap-4">
-                    <span className="label">{c.turnCount} 段</span>
+                    <span className="label">
+                      <T zh={`${c.turnCount} 段`} en={`${c.turnCount} turns`} />
+                    </span>
                     <span className="label" style={{ opacity: 0.6 }}>
-                      {c.charCount.toLocaleString()} 字
+                      <T
+                        zh={`${c.charCount.toLocaleString()} 字`}
+                        en={`${c.charCount.toLocaleString()} chars`}
+                      />
                     </span>
                     <span
                       className="label ml-auto"
                       style={{ color: "rgb(var(--f-r,95) var(--f-g,198) var(--f-b,224))" }}
                     >
-                      展信 →
+                      <T zh="展信 →" en="read →" />
                     </span>
                   </div>
                 </Link>

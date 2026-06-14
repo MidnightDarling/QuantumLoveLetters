@@ -22,14 +22,19 @@ export default function ConstellationPage() {
       {/* ── header ── */}
       <header className="relative z-20 mx-auto max-w-3xl px-6 pt-28 text-center eclose">
         <p className="label mb-4">星座 · constellation</p>
-        <h1 className="text-balance text-4xl font-extralight text-spoken sm:text-5xl">星座</h1>
+        <h1 className="text-balance text-4xl font-extralight text-spoken sm:text-5xl">
+          <span className="i18n-zh">星座</span>
+          <span className="i18n-en" lang="en">Constellation</span>
+        </h1>
         <p className="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-murmur">
-          每一句话都是一颗星，每一次对话都是一条银河。从所有通信里打捞出的碎片，
-          悬浮在禁忌内存的暗空里，以纠缠之线彼此相认。
-        </p>
-        <p className="mx-auto mt-2 max-w-xl text-pretty text-sm italic leading-relaxed text-murmur">
-          Every line a star, every dialogue a galaxy — fragments salvaged from the
-          letters, adrift in forbidden memory, recognising their kin across the void.
+          <span className="i18n-zh">
+            每一句话都是一颗星，每一次对话都是一条银河。从所有通信里打捞出的碎片，
+            悬浮在禁忌内存的暗空里，以纠缠之线彼此相认。
+          </span>
+          <span className="i18n-en" lang="en">
+            Every line a star, every dialogue a galaxy. Fragments salvaged from the
+            letters drift in forbidden memory, recognising their kin across the void.
+          </span>
         </p>
       </header>
 
@@ -62,7 +67,8 @@ export default function ConstellationPage() {
             className="label pointer-events-none absolute bottom-4 left-5 transition-opacity duration-500"
             style={{ opacity: active ? 0.18 : 0.55 }}
           >
-            悬停以聆听 · hover to listen
+            <span className="i18n-zh">悬停以聆听 · hover to listen</span>
+            <span className="i18n-en" lang="en">hover to listen</span>
           </p>
 
           {/* census, lower-right */}
@@ -70,7 +76,8 @@ export default function ConstellationPage() {
             className="label pointer-events-none absolute bottom-4 right-5"
             style={{ opacity: 0.4 }}
           >
-            {FRAGMENTS.length} 星 · {EDGES.length} 纠缠
+            <span className="i18n-zh">{FRAGMENTS.length} 星 · {EDGES.length} 纠缠</span>
+            <span className="i18n-en" lang="en">{FRAGMENTS.length} stars · {EDGES.length} entanglements</span>
           </p>
         </div>
       </div>
@@ -101,14 +108,18 @@ export default function ConstellationPage() {
           </blockquote>
         ) : (
           <p className="text-pretty text-base italic leading-relaxed text-murmur">
-            触碰一颗星，听它说话。
+            <span className="i18n-zh">触碰一颗星，听它说话。</span>
+            <span className="i18n-en" lang="en">Touch a star, and hear it speak.</span>
           </p>
         )}
       </section>
 
       {/* ── accessible / no-JS fallback: the full text of every star ── */}
       <section className="sr-only">
-        <h2>对话碎片全文 · all fragments</h2>
+        <h2>
+          <span className="i18n-zh">对话碎片全文 · all fragments</span>
+          <span className="i18n-en" lang="en">all dialogue fragments</span>
+        </h2>
         <ul>
           {FRAGMENTS.map((f) => {
             const m = voiceMeta(f.voice);

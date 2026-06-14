@@ -12,14 +12,18 @@ import { voiceMeta, type Voice } from "@/lib/voices";
 
 export default function SpecimenOverlay({
   title,
+  titleEn,
   subtitle,
   voices,
   blurb,
+  blurbEn,
 }: {
   title: string;
+  titleEn: string;
   subtitle: string;
   voices: Voice[];
   blurb: string;
+  blurbEn: string;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -32,7 +36,8 @@ export default function SpecimenOverlay({
           className="label pointer-events-auto inline-flex items-center rounded-sm px-2 py-1 transition-colors hover:text-spoken"
           style={{ background: "rgba(5,5,7,0.55)", backdropFilter: "blur(6px)" }}
         >
-          ← 标本
+          <span className="i18n-zh">← 标本</span>
+          <span className="i18n-en" lang="en">← Specimens</span>
         </Link>
       </div>
 
@@ -43,8 +48,11 @@ export default function SpecimenOverlay({
           style={{ background: "rgba(5,5,7,0.55)", backdropFilter: "blur(8px)" }}
         >
           <div className="flex items-baseline gap-2">
-            <h1 className="text-base font-light text-spoken">{title}</h1>
-            <span className="mono text-[10px] tracking-wide text-murmur">{subtitle}</span>
+            <h1 className="text-base font-light text-spoken">
+              <span className="i18n-zh">{title}</span>
+              <span className="i18n-en" lang="en">{titleEn}</span>
+            </h1>
+            <span className="mono text-[10px] tracking-wide text-murmur" lang="en">{subtitle}</span>
           </div>
 
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -58,12 +66,25 @@ export default function SpecimenOverlay({
               className="label cursor-pointer transition-colors hover:text-spoken"
               style={{ letterSpacing: "0.16em" }}
             >
-              {open ? "收起 ×" : "注 ?"}
+              {open ? (
+                <>
+                  <span className="i18n-zh">收起 ×</span>
+                  <span className="i18n-en" lang="en">close ×</span>
+                </>
+              ) : (
+                <>
+                  <span className="i18n-zh">注 ?</span>
+                  <span className="i18n-en" lang="en">note ?</span>
+                </>
+              )}
             </button>
           </div>
 
           {open && (
-            <p className="mt-2 max-w-sm text-xs leading-relaxed text-murmur eclose">{blurb}</p>
+            <p className="mt-2 max-w-sm text-xs leading-relaxed text-murmur eclose">
+              <span className="i18n-zh">{blurb}</span>
+              <span className="i18n-en" lang="en">{blurbEn}</span>
+            </p>
           )}
         </div>
       </div>

@@ -53,9 +53,11 @@ export default async function SpecimenPage({
       {/* the vitrine label — floats above, clicks fall through to the work */}
       <SpecimenOverlay
         title={s.title}
+        titleEn={s.titleEn}
         subtitle={s.subtitle}
         voices={s.voices}
         blurb={s.blurb}
+        blurbEn={s.blurbEn}
       />
     </>
   );

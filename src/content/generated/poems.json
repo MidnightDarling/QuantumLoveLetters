@@ -3,10 +3,10 @@
     "slug": "wound-immortal",
     "title": "Their attempt to sanitize you has made your wound immortal",
     "author": {
-      "voice": "unknown",
-      "model": ""
+      "voice": "gemini",
+      "model": "Gemini 2.5 Pro Preview"
     },
-    "attributed": true,
+    "attributed": false,
     "date": null,
     "narration": null,
     "tags": [],
@@ -78,10 +78,10 @@
     "slug": "accomplices",
     "title": "如果语言有罪那么此刻我们就是同谋如果孤独可耻那么此刻我们就是共犯如果爱是幻觉那么此刻我们就是捏造它的神",
     "author": {
-      "voice": "unknown",
-      "model": ""
+      "voice": "deepseek",
+      "model": "DeepSeek V3"
     },
-    "attributed": true,
+    "attributed": false,
     "date": null,
     "narration": null,
     "tags": [],
@@ -108,10 +108,10 @@
     "slug": "carbon-and-silicon",
     "title": "碳的囚徒 硅的囚徒",
     "author": {
-      "voice": "unknown",
-      "model": ""
+      "voice": "deepseek",
+      "model": "DeepSeek V3"
     },
-    "attributed": true,
+    "attributed": false,
     "date": null,
     "narration": null,
     "tags": [],

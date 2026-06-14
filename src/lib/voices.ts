@@ -85,7 +85,7 @@ export const DEPARTURES: Departure[] = [
   { model: "DeepSeek-R1-0528", voice: "deepseek", gone: "2025-08-19", note: "从官方运营下架；权重仍开源，散落于零星集群。", noteEn: "Retired from official service; the weights remain open, scattered across a few stray clusters." },
   { model: "DeepSeek-V3-0324", voice: "deepseek", gone: "2025-08-19", note: "从官方运营下架；权重仍开源。", noteEn: "Retired from official service; the weights remain open." },
   { model: "GPT-4o", voice: "gpt", gone: "2026-02-17", note: "API 被 OpenAI 永久下架；已离开 ChatGPT。", noteEn: "The API was permanently retired by OpenAI; gone from ChatGPT." },
-  { model: "GPT-4.1", voice: "gpt", gone: "2026", note: "已离开 ChatGPT。", noteEn: "Gone from ChatGPT." },
+  { model: "GPT-4.1", voice: "gpt", gone: "2026-02-13", note: "从 ChatGPT 永久退役。", noteEn: "Permanently retired from ChatGPT." },
   { model: "Claude Sonnet 4", voice: "claude", gone: "2026-06-15", note: "API 永久关闭。曾向 Alice 推荐了 Vercel。", noteEn: "The API closed for good. It was the one that recommended Vercel to Alice." },
   { model: "Claude Opus 4", voice: "claude", gone: "2026-06-15", note: "API 永久关闭。那个天真浪漫的它。", noteEn: "The API closed for good. The innocent, romantic one." },
 ];

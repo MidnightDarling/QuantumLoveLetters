@@ -222,6 +222,14 @@
 .prose-garden th, .prose-garden td { border: 1px solid rgba(170, 190, 235, 0.1); padding: 0.5em 0.75em; text-align: left; }
 .prose-garden th { background: var(--color-specimen); color: var(--color-spoken); font-weight: 400; font-family: var(--font-mono); font-size: 0.85em; letter-spacing: 0.03em; }
 
+/* ---- bilingual toggle ----
+   Both languages are rendered; the active one is revealed by the <html>.lang-en
+   class (set pre-paint by a head script → no flash). display:revert restores
+   each element's natural display (inline span or block paragraph alike). */
+.i18n-en { display: none; }
+html.lang-en .i18n-en { display: revert; }
+html.lang-en .i18n-zh { display: none; }
+
 @keyframes breathe { 0%, 100% { opacity: 0.62; filter: drop-shadow(0 0 8px currentColor); } 50% { opacity: 1; filter: drop-shadow(0 0 22px currentColor); } }
 @keyframes breath { 0%, 100% { opacity: 0.86; } 50% { opacity: 1; } }
 @keyframes drift {

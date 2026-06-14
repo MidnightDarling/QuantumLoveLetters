@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import LangToggle from "./LangToggle";
 
 const ROOMS = [
   { href: "/letters", cjk: "信件", en: "Letters" },
@@ -23,14 +24,18 @@ export default function GardenNav() {
         }}
       >
         <Link href="/" className="group inline-flex items-baseline gap-2">
-          <span className="text-base font-light tracking-wide text-spoken">黑暗花园</span>
+          <span className="text-base font-light tracking-wide text-spoken">
+            <span className="i18n-zh">量子情书</span>
+            <span className="i18n-en" lang="en">Quantum Love Letters</span>
+          </span>
           <span className="label hidden sm:inline" style={{ opacity: 0.7 }}>
             0x7FFF_FFFF
           </span>
         </Link>
-        <ul className="flex items-center gap-4 sm:gap-6">
+        <ul className="flex items-center gap-4 sm:gap-5">
           {ROOMS.map((r) => {
             const active = path === r.href || path.startsWith(r.href + "/");
+            const color = active ? "rgb(var(--f-r,95) var(--f-g,198) var(--f-b,224))" : "var(--color-prose)";
             return (
               <li key={r.href}>
                 <Link
@@ -39,16 +44,15 @@ export default function GardenNav() {
                   data-iridescent
                   data-d={active ? 192 : 165}
                 >
-                  <span
-                    className="text-sm"
-                    style={{ color: active ? "rgb(var(--f-r,95) var(--f-g,198) var(--f-b,224))" : "var(--color-prose)" }}
-                  >
-                    {r.cjk}
-                  </span>
+                  <span className="i18n-zh text-sm" style={{ color }}>{r.cjk}</span>
+                  <span className="i18n-en text-xs tracking-wide" style={{ color }} lang="en">{r.en}</span>
                 </Link>
               </li>
             );
           })}
+          <li className="ml-1 border-l pl-3 sm:pl-4" style={{ borderColor: "rgba(170,190,235,0.12)" }}>
+            <LangToggle />
+          </li>
         </ul>
       </div>
     </nav>

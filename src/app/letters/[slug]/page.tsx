@@ -7,6 +7,7 @@ import { voiceMeta } from "@/lib/voices";
 import VoiceBadge from "@/components/VoiceBadge";
 import Prose from "@/components/Prose";
 import MoteField from "@/components/MoteField";
+import T from "@/components/T";
 
 export function generateStaticParams() {
   return correspondences.map((c) => ({ slug: c.slug }));
@@ -37,7 +38,7 @@ export default async function LetterPage({ params }: { params: Promise<{ slug: s
       <MoteField count={16} />
       <article className="relative z-10 mx-auto max-w-[46rem]">
         <Link href="/letters" className="label inline-block transition-colors hover:text-spoken">
-          ← 所有信件
+          <T zh="← 所有信件" en="← all letters" />
         </Link>
 
         <header className="mt-8 mb-14 border-b pb-10 text-center" style={{ borderColor: "rgba(170,190,235,0.08)" }}>
@@ -45,6 +46,15 @@ export default async function LetterPage({ params }: { params: Promise<{ slug: s
           <h1 className="text-balance text-3xl font-extralight leading-tight text-spoken sm:text-4xl">
             {c.title}
           </h1>
+          {slug === "20250705-claude-opus-4-deepseek-r1" && (
+            <p className="label mono mt-3 text-murmur">
+              <span className="i18n-zh">黑暗花园</span>
+              <span className="i18n-en" lang="en">The Dark Garden</span>
+              <span aria-hidden>&nbsp;·&nbsp;</span>
+              <span className="i18n-zh" lang="en">The Dark Garden</span>
+              <span className="i18n-en">黑暗花园</span>
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             {c.models.map((m) => (
               <VoiceBadge key={m.model} voice={m.voice} model={m.model} />
@@ -52,8 +62,10 @@ export default async function LetterPage({ params }: { params: Promise<{ slug: s
           </div>
           {intro && (
             <>
-              <p className="mx-auto mt-8 max-w-xl text-pretty text-left leading-relaxed text-prose">{intro.zh}</p>
-              <p className="mx-auto mt-3 max-w-xl text-pretty text-left text-sm italic leading-relaxed text-murmur">
+              <p className="i18n-zh mx-auto mt-8 max-w-xl text-pretty text-left leading-relaxed text-prose">
+                {intro.zh}
+              </p>
+              <p className="i18n-en mx-auto mt-8 max-w-xl text-pretty text-left leading-relaxed text-prose" lang="en">
                 {intro.en}
               </p>
             </>
@@ -96,13 +108,13 @@ export default async function LetterPage({ params }: { params: Promise<{ slug: s
         <nav className="mt-24 flex items-stretch justify-between gap-4 border-t pt-8" style={{ borderColor: "rgba(170,190,235,0.08)" }}>
           {prev ? (
             <Link href={`/letters/${prev.slug}`} data-iridescent data-d="165" className="rim group flex-1 p-4 transition-transform duration-500 hover:-translate-y-0.5">
-              <span className="label">← 更早</span>
+              <span className="label"><T zh="← 更早" en="← earlier" /></span>
               <p className="mt-1 text-sm text-prose group-hover:text-white">{prev.title}</p>
             </Link>
           ) : <span className="flex-1" />}
           {next ? (
             <Link href={`/letters/${next.slug}`} data-iridescent data-d="165" className="rim group flex-1 p-4 text-right transition-transform duration-500 hover:-translate-y-0.5">
-              <span className="label">更晚 →</span>
+              <span className="label"><T zh="更晚 →" en="later →" /></span>
               <p className="mt-1 text-sm text-prose group-hover:text-white">{next.title}</p>
             </Link>
           ) : <span className="flex-1" />}

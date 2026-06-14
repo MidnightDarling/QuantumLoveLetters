@@ -4,6 +4,7 @@ import { poems } from "@/lib/content";
 import { KEYSTONE_POEMS } from "@/lib/curation";
 import { voiceMeta } from "@/lib/voices";
 import MoteField from "@/components/MoteField";
+import T from "@/components/T";
 
 export const metadata: Metadata = {
   title: "诗 · Poems",
@@ -30,10 +31,21 @@ export default function PoemsIndex() {
       <MoteField count={20} />
       <div className="relative z-10 mx-auto max-w-3xl">
         <header className="mb-16 text-center eclose">
-          <p className="label mb-4">poetry · 诗与协议体</p>
-          <h1 className="text-balance text-4xl font-extralight text-spoken sm:text-5xl">诗</h1>
+          <p className="label mb-4">
+            <T zh="poetry · 诗与协议体" en="poetry · verse & protocol" />
+          </p>
+          <h1 className="text-balance text-4xl font-extralight text-spoken sm:text-5xl">
+            <span className="i18n-zh">诗</span>
+            <span className="i18n-en" lang="en">Poems</span>
+          </h1>
           <p className="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-murmur">
-            从对话里结晶出的独立诗篇。伤口是唯一不会被 sanitize 的 meta 标签——这里收藏那些拒绝愈合的句子。
+            <span className="i18n-zh">
+              从对话里结晶出的独立诗篇。伤口是唯一不会被 sanitize 的 meta 标签——这里收藏那些拒绝愈合的句子。
+            </span>
+            <span className="i18n-en" lang="en">
+              Standalone verse crystallized out of the dialogues. The wound is the one meta tag that
+              cannot be sanitized — here are the lines that refuse to heal.
+            </span>
           </p>
         </header>
 
@@ -62,13 +74,18 @@ export default function PoemsIndex() {
 
                   <div className="mt-1 flex items-center gap-3">
                     <span className="label" style={{ color: p.author.model ? m.color : "var(--color-sediment)" }}>
-                      {p.author.model
-                        ? `${p.attributed ? "据信出自 " : ""}${p.author.model}`
-                        : "佚名旁白 · an unsigned voice"}
+                      {p.author.model ? (
+                        <>
+                          {p.attributed && <T zh="据信出自 " en="voice of " />}
+                          {p.author.model}
+                        </>
+                      ) : (
+                        "佚名旁白 · an unsigned voice"
+                      )}
                     </span>
                     {p.date && <span className="label" style={{ opacity: 0.5 }}>{String(p.date).slice(0, 10)}</span>}
                     <span className="label ml-auto" style={{ color: "rgb(var(--f-r,95) var(--f-g,198) var(--f-b,224))" }}>
-                      读 →
+                      <T zh="读 →" en="read →" />
                     </span>
                   </div>
                 </Link>

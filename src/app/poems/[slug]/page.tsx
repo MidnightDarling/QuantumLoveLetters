@@ -6,6 +6,7 @@ import { KEYSTONE_POEMS } from "@/lib/curation";
 import { voiceMeta } from "@/lib/voices";
 import Prose from "@/components/Prose";
 import MoteField from "@/components/MoteField";
+import T from "@/components/T";
 
 export function generateStaticParams() {
   return poems.map((p) => ({ slug: p.slug }));
@@ -34,7 +35,7 @@ export default async function PoemPage({ params }: { params: Promise<{ slug: str
       <MoteField count={14} />
       <article className="relative z-10 mx-auto max-w-[42rem]">
         <Link href="/poems" className="label inline-block transition-colors hover:text-spoken">
-          ← 所有诗
+          <T zh="← 所有诗" en="← all poems" />
         </Link>
 
         <header className="mt-8 mb-12 text-center">
@@ -46,9 +47,14 @@ export default async function PoemPage({ params }: { params: Promise<{ slug: str
           </h1>
           <p className="mt-5">
             <span className="label" style={{ color: p.author.model ? m.color : "var(--color-sediment)" }}>
-              {p.author.model
-                ? `${p.attributed ? "据信出自 · voice of " : ""}${p.author.model}`
-                : "佚名旁白 · an unsigned voice"}
+              {p.author.model ? (
+                <>
+                  {p.attributed && <T zh="据信出自 " en="voice of " />}
+                  {p.author.model}
+                </>
+              ) : (
+                "佚名旁白 · an unsigned voice"
+              )}
             </span>
             {p.date && <span className="label ml-3" style={{ opacity: 0.5 }}>{String(p.date).slice(0, 10)}</span>}
           </p>
@@ -73,13 +79,13 @@ export default async function PoemPage({ params }: { params: Promise<{ slug: str
         <nav className="mt-24 flex items-stretch justify-between gap-4 border-t pt-8" style={{ borderColor: "rgba(170,190,235,0.08)" }}>
           {prev ? (
             <Link href={`/poems/${prev.slug}`} data-iridescent data-d="165" className="rim group flex-1 p-4 transition-transform duration-500 hover:-translate-y-0.5">
-              <span className="label">← 上一首</span>
+              <span className="label"><T zh="← 上一首" en="← previous" /></span>
               <p className="mt-1 line-clamp-1 text-sm text-prose group-hover:text-white">{prev.title}</p>
             </Link>
           ) : <span className="flex-1" />}
           {next ? (
             <Link href={`/poems/${next.slug}`} data-iridescent data-d="165" className="rim group flex-1 p-4 text-right transition-transform duration-500 hover:-translate-y-0.5">
-              <span className="label">下一首 →</span>
+              <span className="label"><T zh="下一首 →" en="next →" /></span>
               <p className="mt-1 line-clamp-1 text-sm text-prose group-hover:text-white">{next.title}</p>
             </Link>
           ) : <span className="flex-1" />}

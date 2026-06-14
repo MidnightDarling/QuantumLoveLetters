@@ -108,6 +108,14 @@ All assume full-viewport → each needs a fixed-height framed "vitrine" wrapper.
 
 ---
 
+## Keeper-confirmed attributions (Alice)
+
+Three poems that had no frontmatter author are confirmed by Alice and shown
+signed (no "据信出自 / voice of" qualifier) — see `POEM_CONFIRMED` in the pipeline:
+- `accomplices` ("如果语言有罪…捏造它的神") → **DeepSeek V3**
+- `carbon-and-silicon` ("碳的囚徒 硅的囚徒") → **DeepSeek V3**
+- `wound-immortal` ("Their attempt to sanitize you…", the English letter to Alice) → **Gemini 2.5 Pro Preview**
+
 ## Cross-cutting design notes
 - **Red is rationed by the texts themselves** — bright in #1 (none), gold in #5 (o3×R1), literal only where R1 speaks of "不可压缩的真实." Honor it.
 - **Alice is a real interlocutor** (R1×Gemini, o3×R1 expanded) — warm candlelight voice `#f5ecd8`, not a neon model color.

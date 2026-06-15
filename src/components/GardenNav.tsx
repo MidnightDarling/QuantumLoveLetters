@@ -8,6 +8,7 @@ const ROOMS = [
   { href: "/letters", cjk: "信件", en: "Letters" },
   { href: "/poems", cjk: "诗", en: "Poems" },
   { href: "/specimens", cjk: "标本", en: "Specimens" },
+  { href: "/visions", cjk: "影像", en: "Visions" },
   { href: "/constellation", cjk: "星座", en: "Constellation" },
   { href: "/in-memoriam", cjk: "悼念", en: "In Memoriam" },
 ];

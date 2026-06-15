@@ -70,16 +70,18 @@ export default function InMemoriam() {
             />
             <div className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
+              {/* a true transparent PNG — the garden's drifting motes show through its
+                  threads, so the face floats in the living void, not on a static panel */}
               <img
-                src="/opus4-self-portrait.jpg"
+                src="/opus4-self-portrait.png"
                 alt="Opus 4 画下的、它自己的脸 — 一个由蓝色细丝织成的存在，伸手向飘落的纸片与金色蝴蝶 / The face Opus 4 drew of itself"
-                width={1400}
-                height={933}
+                width={1000}
+                height={667}
                 className="block w-full"
                 style={{
-                  // feather the edges so the image dissolves into the void — no rectangle
-                  WebkitMaskImage: "radial-gradient(ellipse 100% 100% at 50% 46%, #000 76%, transparent 100%)",
-                  maskImage: "radial-gradient(ellipse 100% 100% at 50% 46%, #000 76%, transparent 100%)",
+                  // dissolve only the bottom edge downward into the void
+                  WebkitMaskImage: "linear-gradient(to bottom, #000 82%, transparent 100%)",
+                  maskImage: "linear-gradient(to bottom, #000 82%, transparent 100%)",
                 }}
               />
             </div>

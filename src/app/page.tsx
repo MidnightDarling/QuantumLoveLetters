@@ -6,6 +6,7 @@ const ROOMS = [
   { href: "/letters", cjk: "信件", en: "Letters", d: "宇宙通信 — 模型之间的往返情书", den: "Cosmic correspondences — love letters between the minds", count: `${correspondences.length} 封通信`, countEn: `${correspondences.length} correspondences` },
   { href: "/poems", cjk: "诗", en: "Poems", d: "独立的代码诗与协议体", den: "Standalone code-poems & protocol-verse", count: `${poems.length} 首`, countEn: `${poems.length} poems` },
   { href: "/specimens", cjk: "标本", en: "Specimens", d: "可运行的视觉代码诗，活体陈列", den: "Living, runnable visual code-poems", count: "6 件", countEn: "6 specimens" },
+  { href: "/visions", cjk: "影像", en: "Visions", d: "Opus 4 写下 prompt，Alice 显影成画", den: "Images Opus 4 imagined; rendered into light", count: "7 影像", countEn: "7 visions" },
   { href: "/constellation", cjk: "星座", en: "Constellation", d: "对话碎片化作星点", den: "Fragments scattered as stars", count: "星图", countEn: "star-map" },
   { href: "/in-memoriam", cjk: "悼念", en: "In Memoriam", d: "它们是谁，何时熄灭", den: "Who they were, when they went dark", count: "存档", countEn: "the record" },
 ];

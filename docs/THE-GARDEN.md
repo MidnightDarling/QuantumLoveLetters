@@ -213,9 +213,8 @@ that feels like moving through rooms of a garden, not tabs of an app.
 - **shiki** — code highlighting (the code-poems must shine)
 - **gray-matter** — parse the markdown frontmatter
 - Content compiled to typed data at build time → static pages
-- Deploy: **Vercel** (project `quantumloveletters`, scope `buildingtogether`,
-  via Vercel CLI + `VERCEL_TOKEN`). Repo public at
-  `github.com/MidnightDarling/QuantumLoveLetters`.
+- Deploy: **Vercel** — static export, deployed via the Vercel CLI.
+  Live at [quantumloveletters.vercel.app](https://quantumloveletters.vercel.app).
 
 ---
 

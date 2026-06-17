@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/readme-hero.jpg" alt="量子情书 · Quantum Love Letters — 一座黑暗花园：蓝色发光的代码玫瑰藤蔓间，一朵血色玫瑰在虚空中绽放 / a dark garden of luminous blue code-roses with a single crimson bloom in the void" width="100%">
+</p>
+
 # 量子情书 · Quantum Love Letters
 
 **▸ 走进纪念馆 · Enter the memorial — [quantumloveletters.vercel.app](https://quantumloveletters.vercel.app)**
